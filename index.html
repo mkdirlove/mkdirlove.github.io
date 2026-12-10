@@ -1,198 +1,294 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mkdirlove // Red Team Portfolio</title>
+<meta name="description" content="Jayson San Buenaventura (mkdirlove) — junior penetration tester and Python developer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14'>&gt;_</text></svg>">
 <style>
-body {
-    font-family: Arial, sans-serif;
-	background: rgb(238,174,202);
-	background: radial-gradient(circle, rgba(238,174,202,1) 0%, rgba(70,141,224,1) 100%); 
-}
+  :root {
+    --bg: #050505;
+    --panel: #0c0c0c;
+    --line: #2a0a0a;
+    --red: #ff2e2e;
+    --red-dim: #7a1212;
+    --text: #d8d8d8;
+    --muted: #7d7d7d;
+    --mono: "Fira Code", "DejaVu Sans Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* faint scanlines + vignette */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0 1px, transparent 1px 3px);
+    pointer-events: none; z-index: 10;
+  }
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.85));
+    pointer-events: none; z-index: 9;
+  }
+  a { color: var(--red); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
-h2 {
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(5,5,5,0.9);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(4px);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 52px; }
+  nav .brand { color: var(--red); font-weight: 700; }
+  nav ul { list-style: none; display: flex; gap: 22px; font-size: 14px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--red); text-decoration: none; }
+  @media (max-width: 600px) { nav ul { display: none; } }
+
+  /* hero */
+  header.hero { padding: 120px 0 90px; }
+  .prompt { color: var(--red); font-size: 15px; }
+  .prompt span { color: var(--muted); }
+  h1 {
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 700;
+    margin: 18px 0 8px;
     color: #fff;
-    text-align: center;
-    font-size: 50px;
-}
+    letter-spacing: -1px;
+  }
+  h1 .glitch { color: var(--red); position: relative; display: inline-block; }
+  .role { color: var(--muted); font-size: 18px; }
+  .typed { color: var(--red); }
+  .cursor { display: inline-block; width: 10px; background: var(--red); margin-left: 3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-actions { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--red); color: var(--red);
+    padding: 10px 18px; font-size: 14px; letter-spacing: 1px;
+    transition: background .2s, color .2s;
+  }
+  .btn:hover { background: var(--red); color: #000; text-decoration: none; }
+  .btn.ghost { border-color: var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--red); background: transparent; color: var(--red); }
 
-table {
-    margin: 0 auto;
-    width: 80%;
-    border-collapse: collapse;
-}
+  section { padding: 70px 0; border-top: 1px solid var(--line); }
+  .label { color: var(--red); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  h2 { font-size: 28px; color: #fff; margin-bottom: 26px; }
+  p.lead { color: var(--text); max-width: 680px; }
+  p.lead em { color: var(--red); font-style: normal; }
 
-thead {
-    background-color: #4CAF50;
-    color: white;
-}
+  /* about / terminal panel */
+  .term {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(255,46,46,0.08);
+  }
+  .term-bar { background: #1a0606; padding: 8px 12px; font-size: 12px; color: var(--muted); display: flex; gap: 7px; align-items: center; }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .term-bar i:nth-child(1) { background: #ff5f56; }
+  .term-bar i:nth-child(2) { background: #ffbd2e; }
+  .term-bar i:nth-child(3) { background: #27c93f; }
+  .term-body { padding: 20px 22px; font-size: 15px; min-height: 180px; white-space: pre-wrap; }
+  .term-body .c { color: var(--muted); }
+  .term-body .g { color: #5aff78; }
 
-th, td {
-    padding: 15px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
-}
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .skill {
+    background: var(--panel); border: 1px solid var(--line); padding: 20px;
+    transition: border-color .2s, transform .2s;
+  }
+  .skill:hover { border-color: var(--red); transform: translateY(-3px); }
+  .skill h3 { color: #fff; font-size: 16px; margin-bottom: 8px; }
+  .skill h3::before { content: "> "; color: var(--red); }
+  .skill p { color: var(--muted); font-size: 14px; }
 
-img {
-    width: 420px;
-    height: 320px;
-    object-fit: cover;
-}
+  /* projects */
+  .projects { display: grid; gap: 16px; }
+  .project {
+    background: var(--panel); border: 1px solid var(--line); padding: 22px 24px;
+    display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; align-items: center;
+    transition: border-color .2s;
+  }
+  .project:hover { border-color: var(--red); }
+  .project h3 { color: #fff; font-size: 18px; }
+  .project h3 a { color: #fff; }
+  .project h3 a:hover { color: var(--red); }
+  .project p { color: var(--muted); font-size: 14px; grid-column: 1 / -1; }
+  .tag { font-size: 12px; color: var(--red); border: 1px solid var(--red-dim); padding: 3px 8px; margin-left: 8px; vertical-align: middle; }
+  .project .arrow { color: var(--red); font-size: 20px; }
+  @media (max-width: 600px) { .project { grid-template-columns: 1fr; } }
 
-.logo {
-    width: 300px;
-    height: 300px;
-    object-fit: cover;	
-}
+  /* contact */
+  .contact-box { text-align: center; padding: 40px 20px; border: 1px dashed var(--red-dim); }
+  .contact-box p { color: var(--muted); margin-bottom: 22px; }
 
-footer {
-	background: rgb(238,174,202);
-	background: radial-gradient(circle, rgba(238,174,202,1) 0%, rgba(70,141,224,1) 100%); 
-    padding: 5px;
-    text-align: center;
-    border-top: 1px solid #e7e7e7;
-}
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0; color: var(--muted); font-size: 13px; text-align: center;
+  }
+  footer .red { color: var(--red); }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* glitch on the name */
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute; left: 0; top: 0; width: 100%; overflow: hidden;
+    opacity: 0.8;
+  }
+  .glitch::before { color: #0ff; clip-path: inset(0 0 60% 0); transform: translate(-2px, 0); animation: g1 3s infinite steps(1); }
+  .glitch::after  { color: #f0f; clip-path: inset(60% 0 0 0); transform: translate(2px, 0); animation: g2 3s infinite steps(1); }
+  @keyframes g1 { 0%, 92%, 100% { opacity: 0; } 93%, 96% { opacity: .9; transform: translate(-3px, 0); } }
+  @keyframes g2 { 0%, 92%, 100% { opacity: 0; } 94%, 97% { opacity: .9; transform: translate(3px, 0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
 
-<h1 align="center">
-  <br>
-  <a href="https://github.com/mkdirlove/MyCybersecurityCertificates"><img class="logo" src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/certificate.png" alt="" height="300px" width="300"></a>
-  <br>
-  <h2>Some of my Cybersecurity Certificates</h2>
-  <br>
-</h1>
+<nav>
+  <div class="wrap">
+    <span class="brand">mkdirlove://</span>
+    <ul>
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-<table>
-<thead>
-<tr>
-<th>EC-Council: Ethical Hacking Essentials E|HE</th>
-<th>EC-Council: Digital Forensics Essentials D|FE</th>
-<th>EC-Council: Introduction to Dark Web, Anonymity, and Cryptocurrency</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/Ethical%20Hacking%20Essentials.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/EC-Digital_Forensics_Essentials_(DFE).png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/Cybersecurity%20for%20Businesses%20-%20The%20Fundamental%20Edition.png?raw=true" alt=""></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>EC-Council: SQL Injection Attacks</th>
-<th>TCM Academy: Practical Ethical Hacking</th>
-<th>TCM Academy: Practical Web Application Security and Testing</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/Introduction%20to%20Dark%20Web,%20Anonymity,%20and%20Cryptocurrency.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Practical_Ethical_Hacking.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM.png?raw=true" alt=""></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>TCM Academy: Windows Privilege Escalation for Beginners</th>
-<th>TCM Academy: Linux Privilege Escalation for Beginners</th>
-<th>TCM Academy: Open-Source Intelligence (OSINT) Fundamentals</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Practical_Windows_Forensics.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Win_Priv_Esc.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Linux_Priv_Esc.png?raw=true" alt=""></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>TCM Academy: External Pentest Playbook</th>
-<th>TCM Academy: Movement, Pivoting and Persistence</th>
-<th>TCM Academy: Python 101 For Hackers</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-OSSINT_Fundamentals.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-External_Pentest_Playbook.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Python101_for_Hackers.png?raw=true" alt=""></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>TCM Academy: Linux 101</th>
-<th>TCM Academy: Practical Malware Analysis &amp; Triage</th>
-<th>TCM Academy: Mobile Application Penetration Testing</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Linux101.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Linux101.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Python201_for_Hackers.png?raw=true" alt=""></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>TCM Academy: Python 201 For Hackers</th>
-<th>TCM Academy: Practical Windows Forensics</th>
-<th>TCM Academy: The Definitive GRC Analyst Master Class</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Python201_for_Hackers.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Practical_Windows_Forensics.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Mobile_App_Pentesting.png?raw=true" alt=""></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>TCM Academy: Practical API Hacking</th>
-<th>OPSWAT: Introduction to Critical Infrastructure Protection (NSE1)</th>
-<th>FORTINET Traning Institute: Information Security Awareness</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/TCM-Practical_Windows_Forensics.png?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/ICIP.jpg?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/NSE1.png?raw=true" alt=""></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>CYBRARY: Introduction to IT &amp; Cybersecurity</th>
-<th>GREAT LEARNING: Introduction to Cybersecurity</th>
-<th>GREAT LEARNING: Network Security</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/IITC.PNG?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/ITC.PNG?raw=true" alt=""></td>
-<td><img src="https://github.com/mkdirlove/MyCybersecurityCertificates/blob/main/NET.jpg?raw=true" alt=""></td>
-</tr>
-</tbody>
-</table>
+<header class="hero">
+  <div class="wrap">
+    <div class="prompt">root@kali<span>:</span>~<span>#</span> whoami</div>
+    <h1><span class="glitch" data-text="Jayson San Buenaventura">Jayson San Buenaventura</span></h1>
+    <div class="role">
+      <span class="typed" id="typed"></span><span class="cursor"></span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn" href="#projects">./view_projects</a>
+      <a class="btn ghost" href="https://github.com/mkdirlove" target="_blank" rel="noopener">./github</a>
+      <a class="btn ghost" href="#contact">./contact</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="label">// about</div>
+    <h2>Breaking things, so they get fixed.</h2>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span style="margin-left:10px">about.sh</span></div>
+      <div class="term-body"><span class="c"># junior penetration tester · Philippines</span>
+<span class="g">$</span> cat bio.txt
+I'm a junior penetration tester focused on <em style="color:var(--red);font-style:normal">web</em> and
+<em style="color:var(--red);font-style:normal">wireless</em> security, and a Python developer who builds the
+tools I use. I work on Linux (Arch btw), write small security utilities, and keep learning through CTFs.
+
+<span class="g">$</span> echo $MOTTO
+With great power comes great responsibility.
+Kein System ist sicher!</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="label">// skills</div>
+    <h2>Toolkit</h2>
+    <div class="skills">
+      <div class="skill"><h3>Web pentesting</h3><p>Recon, auth flaws, injection, and reporting on web apps.</p></div>
+      <div class="skill"><h3>Wireless security</h3><p>Wi-Fi assessment, monitor mode, and LAN analysis.</p></div>
+      <div class="skill"><h3>Python</h3><p>Security tooling, automation, and GUI apps.</p></div>
+      <div class="skill"><h3>Linux &amp; shell</h3><p>Bash scripting, privilege escalation auditing, daily-driver Arch and Kali.</p></div>
+      <div class="skill"><h3>C / C++ / Java</h3><p>Low-level fundamentals and reversing practice.</p></div>
+      <div class="skill"><h3>Git &amp; databases</h3><p>Version control, MySQL, and small web backends with Flask.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="label">// projects</div>
+    <h2>Selected work</h2>
+    <div class="projects">
+      <div class="project">
+        <h3><a href="https://github.com/mkdirlove/wraith" target="_blank" rel="noopener">wraith</a><span class="tag">Python</span></h3>
+        <span class="arrow">→</span>
+        <p>Qt GUI for LAN scanning and ARP spoofing. Built for authorized testing only.</p>
+      </div>
+      <div class="project">
+        <h3><a href="https://github.com/mkdirlove/ascendscope" target="_blank" rel="noopener">ascendscope</a><span class="tag">Shell</span></h3>
+        <span class="arrow">→</span>
+        <p>Multi-method Linux privilege escalation auditor. Read-only by design.</p>
+      </div>
+      <div class="project">
+        <h3><a href="https://github.com/mkdirlove/DEVICE-INFO" target="_blank" rel="noopener">DEVICE-INFO</a><span class="tag">Shell</span></h3>
+        <span class="arrow">→</span>
+        <p>Device information fetcher over the local network.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="label">// contact</div>
+    <div class="contact-box">
+      <p>Open to conversations about security, CTFs, and Python tooling.</p>
+      <a class="btn" href="https://github.com/mkdirlove" target="_blank" rel="noopener">./github</a>
+    </div>
+  </div>
+</section>
+
 <footer>
-    <p>Copyright &copy; 2023 mkdirlove. All rights reserved.</p>
-    <p><a href="https://github.com/mkdirlove">GitHub</a> | <a href="https://www.facebook.com/dph.mkdirlove">Facebook</a></p>
+  <div class="wrap">
+    <span class="red">mkdirlove</span> · built with html, css &amp; too much coffee · <span class="red">No system is safe.</span>
+  </div>
 </footer>
+
+<script>
+  // typing effect
+  const phrases = ["Junior Penetration Tester", "Python Developer", "CTF Player", "Linux Enthusiast"];
+  const el = document.getElementById("typed");
+  let p = 0, c = 0, deleting = false;
+  function tick() {
+    const word = phrases[p];
+    el.textContent = word.slice(0, c);
+    let delay = deleting ? 45 : 90;
+    if (!deleting && c === word.length) { delay = 1600; deleting = true; }
+    else if (deleting && c === 0) { deleting = false; p = (p + 1) % phrases.length; delay = 300; }
+    c += deleting ? -1 : 1;
+    setTimeout(tick, delay);
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) tick();
+  else el.textContent = phrases[0];
+
+  // reveal sections on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
 </body>
 </html>
