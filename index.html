@@ -133,6 +133,14 @@
   .project .arrow { color: var(--red); font-size: 20px; }
   @media (max-width: 600px) { .project { grid-template-columns: 1fr; } }
 
+  /* certificates */
+  .certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .cert { display: block; background: var(--panel); border: 1px solid var(--line); transition: border-color .2s, transform .2s; color: var(--text); }
+  .cert:hover { border-color: var(--red); transform: translateY(-3px); text-decoration: none; }
+  .cert-img { aspect-ratio: 4 / 3; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cert-img img { width: 100%; height: 100%; object-fit: contain; }
+  .cert-title { padding: 12px 14px; font-size: 13px; color: var(--text); border-top: 1px solid var(--line); }
+
   /* contact */
   .contact-box { text-align: center; padding: 40px 20px; border: 1px dashed var(--red-dim); }
   .contact-box p { color: var(--muted); margin-bottom: 22px; }
@@ -173,6 +181,7 @@
       <li><a href="#about">about</a></li>
       <li><a href="#skills">skills</a></li>
       <li><a href="#projects">projects</a></li>
+      <li><a href="#certificates">certs</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>
   </div>
@@ -247,6 +256,127 @@ Kein System ist sicher!</div>
         <span class="arrow">→</span>
         <p>Device information fetcher over the local network.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <div class="wrap">
+    <div class="label">// certifications</div>
+    <h2>Certificates</h2>
+    <div class="certs">
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/Ethical%20Hacking%20Essentials.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/Ethical%20Hacking%20Essentials.png" alt="EC-Council: Ethical Hacking Essentials (E|HE)" loading="lazy"></div>
+        <div class="cert-title">EC-Council: Ethical Hacking Essentials (E|HE)</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/EC-Digital_Forensics_Essentials_%28DFE%29.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/EC-Digital_Forensics_Essentials_%28DFE%29.png" alt="EC-Council: Digital Forensics Essentials (D|FE)" loading="lazy"></div>
+        <div class="cert-title">EC-Council: Digital Forensics Essentials (D|FE)</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/Cybersecurity%20for%20Businesses%20-%20The%20Fundamental%20Edition.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/Cybersecurity%20for%20Businesses%20-%20The%20Fundamental%20Edition.png" alt="EC-Council: Cybersecurity for Businesses" loading="lazy"></div>
+        <div class="cert-title">EC-Council: Cybersecurity for Businesses</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/Introduction%20to%20Dark%20Web%2C%20Anonymity%2C%20and%20Cryptocurrency.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/Introduction%20to%20Dark%20Web%2C%20Anonymity%2C%20and%20Cryptocurrency.png" alt="EC-Council: Introduction to Dark Web, Anonymity & Cryptocurrency" loading="lazy"></div>
+        <div class="cert-title">EC-Council: Introduction to Dark Web, Anonymity &amp; Cryptocurrency</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/SQL%20Injection%20Attacks.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/SQL%20Injection%20Attacks.png" alt="EC-Council: SQL Injection Attacks" loading="lazy"></div>
+        <div class="cert-title">EC-Council: SQL Injection Attacks</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/Cisco%20LABS%20Crash%20Course.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/Cisco%20LABS%20Crash%20Course.png" alt="EC-Council: Cisco LABS Crash Course" loading="lazy"></div>
+        <div class="cert-title">EC-Council: Cisco LABS Crash Course</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Practical_Ethical_Hacking.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Practical_Ethical_Hacking.png" alt="TCM Academy: Practical Ethical Hacking" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Practical Ethical Hacking</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM.png" alt="TCM Academy: Practical Web App Security & Testing" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Practical Web App Security &amp; Testing</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Win_Priv_Esc.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Win_Priv_Esc.png" alt="TCM Academy: Windows Privilege Escalation" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Windows Privilege Escalation</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Linux_Priv_Esc.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Linux_Priv_Esc.png" alt="TCM Academy: Linux Privilege Escalation" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Linux Privilege Escalation</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-OSSINT_Fundamentals.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-OSSINT_Fundamentals.png" alt="TCM Academy: OSINT Fundamentals" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: OSINT Fundamentals</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-External_Pentest_Playbook.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-External_Pentest_Playbook.png" alt="TCM Academy: External Pentest Playbook" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: External Pentest Playbook</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Movement_Pivoting_Persistence.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Movement_Pivoting_Persistence.png" alt="TCM Academy: Movement, Pivoting & Persistence" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Movement, Pivoting &amp; Persistence</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Python101_for_Hackers.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Python101_for_Hackers.png" alt="TCM Academy: Python 101 for Hackers" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Python 101 for Hackers</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Python201_for_Hackers.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Python201_for_Hackers.png" alt="TCM Academy: Python 201 for Hackers" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Python 201 for Hackers</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Linux101.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Linux101.png" alt="TCM Academy: Linux 101" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Linux 101</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Practical_Malware_Analysis_and_Triage.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Practical_Malware_Analysis_and_Triage.png" alt="TCM Academy: Practical Malware Analysis & Triage" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Practical Malware Analysis &amp; Triage</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Mobile_App_Pentesting.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Mobile_App_Pentesting.png" alt="TCM Academy: Mobile Application Penetration Testing" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Mobile Application Penetration Testing</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Practical_Windows_Forensics.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Practical_Windows_Forensics.png" alt="TCM Academy: Practical Windows Forensics" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Practical Windows Forensics</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-The_Definitive_GRC_Analyst_Master_Class.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-The_Definitive_GRC_Analyst_Master_Class.png" alt="TCM Academy: The Definitive GRC Analyst Master Class" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: The Definitive GRC Analyst Master Class</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Practical_API_Hacking.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Practical_API_Hacking.png" alt="TCM Academy: Practical API Hacking" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Practical API Hacking</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Rust101.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/TCM-Rust101.png" alt="TCM Academy: Rust 101" loading="lazy"></div>
+        <div class="cert-title">TCM Academy: Rust 101</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/ICIP.jpg" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/ICIP.jpg" alt="OPSWAT: Introduction to Critical Infrastructure Protection (NSE1)" loading="lazy"></div>
+        <div class="cert-title">OPSWAT: Introduction to Critical Infrastructure Protection (NSE1)</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/NSE1.png" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/NSE1.png" alt="Fortinet: Information Security Awareness" loading="lazy"></div>
+        <div class="cert-title">Fortinet: Information Security Awareness</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/IITC.PNG" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/IITC.PNG" alt="Cybrary: Introduction to IT & Cybersecurity" loading="lazy"></div>
+        <div class="cert-title">Cybrary: Introduction to IT &amp; Cybersecurity</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/ITC.PNG" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/ITC.PNG" alt="Great Learning: Introduction to Cybersecurity" loading="lazy"></div>
+        <div class="cert-title">Great Learning: Introduction to Cybersecurity</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/NET.jpg" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/NET.jpg" alt="Great Learning: Network Security" loading="lazy"></div>
+        <div class="cert-title">Great Learning: Network Security</div>
+      </a>
+      <a class="cert reveal" href="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/Python-WebScrape.jpg" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="https://raw.githubusercontent.com/mkdirlove/MyCybersecurityCertificates/main/Python-WebScrape.jpg" alt="Great Learning: Web Scraping with Python" loading="lazy"></div>
+        <div class="cert-title">Great Learning: Web Scraping with Python</div>
+      </a>
     </div>
   </div>
 </section>
